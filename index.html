@@ -7,12 +7,14 @@
 <title>Arbeitszeit</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f2f4f8;color:#182235;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}main{max-width:760px;margin:auto;padding:32px 20px 48px}header,.row,.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px}h1{font-size:30px;letter-spacing:-1.3px;margin:0}h2{font-size:21px;margin:0;letter-spacing:-.5px}p{margin:5px 0;color:#586579}button,input{font:inherit}button{cursor:pointer;border:0;border-radius:12px;font-weight:650;padding:12px 16px}button:focus-visible,input:focus-visible{outline:3px solid #6395ff;outline-offset:3px}.primary{background:#2563eb;color:white}.secondary{background:#e5eaf2;color:#23324a}.hero{background:#111c30;color:#fff;border-radius:24px;padding:24px;margin:25px 0 30px;box-shadow:0 10px 24px #17243b18}.status{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:#d0d9e8}.dot{width:10px;height:10px;border-radius:50%;background:#8794a8}.clock{font-variant-numeric:tabular-nums;font-size:clamp(44px,11vw,76px);letter-spacing:-3px;font-weight:650;line-height:1.2;margin:16px 0 4px}.hero p{color:#bdc9dc}.current-title{font-size:clamp(25px,6vw,36px);font-weight:750;letter-spacing:-.7px;line-height:1.2;margin:16px 0 0;overflow-wrap:anywhere;color:#fff;color:color-mix(in srgb,var(--timer-color,#2563eb) 62%,white)}.hero .clock{margin-top:5px}.controls{display:flex;gap:10px;margin-top:22px}.controls button{flex:1;font-size:17px;padding:15px}.stop{background:#fce0df;color:#98251e}.controls button:disabled{opacity:.42;cursor:default}.section-head{margin-bottom:14px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{background:white;border:2px solid transparent;border-radius:18px;padding:16px;min-width:0;box-shadow:0 2px 6px #15223808}.card.selected{border-color:var(--color)}.pick{display:block;text-align:left;width:100%;padding:0;background:transparent;color:inherit}.badge{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--color)}.card-title{font-size:18px;font-weight:700;margin:12px 0 5px;overflow-wrap:anywhere}.total{font-variant-numeric:tabular-nums;font-size:23px;font-weight:650}.edit{background:transparent;color:#53627a;padding:6px 4px;font-size:13px}.tag{font-size:11px;color:#516079;font-weight:600}.footer{font-size:13px;margin-top:24px;line-height:1.5}.overlay{position:fixed;inset:0;background:#11182766;display:grid;place-items:center;padding:18px}.overlay[hidden]{display:none}.dialog{width:min(100%,400px);background:white;padding:24px;border-radius:20px}.dialog label{display:block;font-weight:600;margin:16px 0 7px}.dialog input[type=text]{width:100%;border:1px solid #aeb8c7;border-radius:10px;padding:12px}.swatches{display:flex;gap:9px;flex-wrap:wrap}.swatch{width:32px;height:32px;padding:0;border-radius:50%;background:var(--color);border:3px solid white}.swatch.chosen{outline:2px solid #172238}.dialog-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:22px}.danger{color:#a32222;background:#fce9e9}.notice{font-size:13px;color:#a32222}.empty{padding:18px;background:white;border-radius:14px;grid-column:1/-1}
-@media(max-width:420px){main{padding:20px 14px 36px}.hero{padding:19px}.card{padding:12px}.total{font-size:19px}.cards{gap:8px}}
+.header-actions{display:flex;gap:8px;align-items:center}.header-actions button{padding:10px 13px}.receipt-preview{display:block;width:100%;height:auto;border-radius:12px;margin:12px 0}.archive-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.archive-panel{margin-top:24px;padding:18px;background:white;border-radius:18px}.archive-list{max-height:300px;overflow:auto}.archive-entry{padding:12px 0;border-bottom:1px solid #e5eaf2}.archive-entry ul{padding-left:20px;margin:6px 0}.archive-entry button{margin-top:8px}.feedback{font-size:14px;color:#246045;margin-top:10px}.dialog{max-height:85vh;overflow:auto}
+@media(max-width:420px){header{gap:6px;flex-wrap:wrap}.header-actions button{padding:9px 10px;font-size:14px}main{padding:20px 14px 36px}.hero{padding:19px}.card{padding:12px}.total{font-size:19px}.cards{gap:8px}}
 </style>
 </head>
 <body>
 <main>
-<header><div><h1>Arbeitszeit</h1><p>Deine Stoppuhren</p></div></header>
+<header><div><h1>Arbeitszeit</h1><p>Deine Stoppuhren</p></div>
+<div class="header-actions"><button class="primary" id="saveImage">Speichern</button><button class="secondary" id="reset">Reset</button></div></header>
 <section class="hero" aria-label="Stoppuhr">
 <div class="status"><span class="dot" id="statusDot"></span><span id="status">Bereit</span></div>
 <div class="current-title" id="current">Wähle eine Stoppuhr</div>
@@ -22,6 +24,12 @@
 <section>
 <div class="section-head"><h2>Stoppuhren</h2><button class="secondary" id="add">＋ Neu</button></div>
 <div class="cards" id="cards"></div>
+</section>
+<section class="archive-panel">
+<h2>Zeitarchiv</h2>
+<p>Gesicherte Zeitübersichten kannst du hier erneut öffnen.</p>
+<div class="archive-actions"><button class="secondary" id="history">Archiv öffnen</button></div>
+<p class="feedback" id="feedback" role="status"></p>
 </section>
 <p class="footer">Die Gesamtzeit wird je Stoppuhr auf diesem Gerät und in diesem Browser gespeichert. Beim Auswählen startet die Stoppuhr sofort. Eine zuvor laufende Stoppuhr wird gestoppt.</p>
 <p class="notice" id="notice" role="status"></p>
@@ -33,6 +41,21 @@
 <label>Farbe</label><div class="swatches" id="swatches"></div>
 <div class="dialog-actions"><button type="button" class="danger" id="remove" hidden>Löschen</button><button type="button" class="secondary" id="cancel">Abbrechen</button><button class="primary" type="submit">Speichern</button></div>
 </form>
+</div>
+<div class="overlay" id="archiveOverlay" hidden>
+<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
+<div class="row"><h2 id="archiveTitle">Zeitarchiv</h2><button class="secondary" id="closeArchive">Schließen</button></div>
+<p>Gesicherte Gesamtzeiten zum jeweiligen Zeitpunkt.</p>
+<div class="archive-list" id="archiveList"></div>
+</section>
+</div>
+<div class="overlay" id="receiptOverlay" hidden>
+<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
+<div class="row"><h2 id="receiptTitle">Gesichertes Bild</h2><button class="secondary" id="closeReceipt">Schließen</button></div>
+<img id="receiptImage" class="receipt-preview" alt="Bild der gesicherten Zeitübersicht">
+<div class="archive-actions"><a id="imageDownload" class="primary" style="padding:12px 16px;border-radius:12px;text-decoration:none;font-weight:650" download>PNG speichern</a><button class="secondary" id="shareImage" hidden>Teilen</button></div>
+<p>Auf dem iPhone kannst du über „Teilen“ das Bild in Dateien oder Fotos sichern.</p>
+</section>
 </div>
 <script>
 const colors=['#2563eb','#16a085','#d97706','#9333ea','#dc4673','#0891b2','#64748b','#dc2626'];
@@ -68,7 +91,94 @@ function closeEditor(){$('overlay').hidden=true}
 $('add').onclick=()=>openEditor();$('cancel').onclick=closeEditor;
 $('form').onsubmit=e=>{e.preventDefault();const name=$('name').value.trim();if(!name){$('name').focus();return}const t=state.timers.find(t=>t.id===editing);if(t){t.name=name;t.color=color}else{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);state.timers.push({id,name,color,ms:0});if(!state.selected)state.selected=id}save();closeEditor();render()};
 $('remove').onclick=()=>{if(!editing||!confirm('Stoppuhr und gesamte gespeicherte Zeit löschen?'))return;if(state.running?.id===editing)halt();state.timers=state.timers.filter(t=>t.id!==editing);if(state.selected===editing)state.selected=state.timers[0]?.id||null;save();closeEditor();render()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeEditor()});
+function csvCell(value){return '"'+String(value).replace(/"/g,'""')+'"'}
+function downloadArchive(entry){
+ const rows=[['Gesichert am','Stoppuhr','Gesamtzeit','Sekunden'],...entry.timers.map(t=>[new Date(entry.at).toLocaleString('de-DE'),t.name,format(t.ms),Math.floor(t.ms/1000)])];
+ const csv='\uFEFF'+rows.map(row=>row.map(csvCell).join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));
+ const a=document.createElement('a');a.href=url;a.download='Arbeitszeit-'+new Date(entry.at).toISOString().replace(/[:.]/g,'-')+'.csv';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
+}
+let receiptData=null;
+function makeReceipt(entry){
+ const canvas=document.createElement('canvas'), width=900, row=78;
+ canvas.width=width;canvas.height=260+row*entry.timers.length+90;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#f2f4f8';ctx.fillRect(0,0,width,canvas.height);
+ ctx.fillStyle='#111c30';ctx.fillRect(0,0,width,185);
+ ctx.fillStyle='#ffffff';ctx.font='bold 44px -apple-system, sans-serif';ctx.fillText('Arbeitszeit',40,65);
+ ctx.font='25px -apple-system, sans-serif';ctx.fillStyle='#bdc9dc';ctx.fillText('Sicherung · '+new Date(entry.at).toLocaleString('de-DE'),40,115);
+ let y=220,total=0;
+ for(const t of entry.timers){
+  ctx.fillStyle='#ffffff';ctx.fillRect(24,y,width-48,row-8);
+  ctx.fillStyle=t.color||'#64748b';ctx.beginPath();ctx.arc(52,y+34,10,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#182235';ctx.font='bold 28px -apple-system, sans-serif';
+  let label=t.name;while(label.length>1&&ctx.measureText(label).width>490)label=label.slice(0,-1);
+  if(label!==t.name)label=label.slice(0,-1)+'…';
+  ctx.fillText(label,76,y+44);
+  ctx.textAlign='right';ctx.font='26px monospace';ctx.fillText(format(t.ms),width-48,y+44);ctx.textAlign='left';
+  total+=t.ms;y+=row;
+ }
+ ctx.fillStyle='#182235';ctx.font='bold 28px -apple-system, sans-serif';ctx.fillText('Gesamt',40,y+45);
+ ctx.textAlign='right';ctx.font='bold 28px monospace';ctx.fillText(format(total),width-40,y+45);
+ return canvas;
+}
+function showReceipt(entry){
+ const canvas=makeReceipt(entry);
+ const data=canvas.toDataURL('image/png');
+ receiptData={canvas,name:'Arbeitszeit-'+new Date(entry.at).toISOString().replace(/[:.]/g,'-')+'.png'};
+ $('receiptImage').src=data;$('imageDownload').href=data;$('imageDownload').download=receiptData.name;
+ $('shareImage').hidden=!(navigator.share&&navigator.canShare);
+ $('receiptOverlay').hidden=false;$('closeReceipt').focus();
+}
+$('closeReceipt').onclick=()=>{$('receiptOverlay').hidden=true;receiptData=null};
+$('shareImage').onclick=async()=>{
+ if(!receiptData)return;
+ try{
+  const bytes=Uint8Array.from(atob($('imageDownload').href.split(',')[1]),c=>c.charCodeAt(0));
+  const file=new File([bytes],receiptData.name,{type:'image/png'});
+  if(navigator.canShare({files:[file]}))await navigator.share({files:[file]});
+  else $('imageDownload').click();
+ }catch(e){}
+};
+function snapshotEntry(now){
+ return {at:now,timers:state.timers.map(t=>({name:t.name,color:t.color,ms:elapsed(t,now)}))};
+}
+function storeArchive(entry,reset=false){
+ const next={...state,archives:[...(state.archives||[]),entry]};
+ if(reset){next.timers=state.timers.map(t=>({...t,ms:0}));next.running=null}
+ try{localStorage.setItem(key,JSON.stringify(next))}
+ catch(e){$('feedback').textContent='Sicherung fehlgeschlagen. Die Zeiten wurden nicht verändert.';return false}
+ state=next;storageOK=true;render();return true;
+}
+$('saveImage').onclick=()=>{
+ const entry=snapshotEntry(Date.now());
+ if(!storeArchive(entry))return;
+ $('feedback').textContent='Zeitübersicht gesichert. Die Stoppuhren laufen unverändert weiter.';
+ try{showReceipt(entry)}catch(e){$('feedback').textContent='Im Archiv gesichert. Die Bildvorschau konnte nicht erstellt werden.'}
+};
+$('reset').onclick=()=>{
+ if(!confirm('Alle Stoppuhren auf null setzen? Die bisherigen Zeiten werden im Archiv gesichert und eine laufende Uhr wird gestoppt.'))return;
+ const entry=snapshotEntry(Date.now());
+ if(!storeArchive(entry,true))return;
+ $('feedback').textContent='Stoppuhren zurückgesetzt. Die bisherigen Zeiten sind im Archiv.';
+};
+$('history').onclick=()=>{
+ const list=$('archiveList');list.replaceChildren();
+ const entries=state.archives||[];
+ if(!entries.length){const p=document.createElement('p');p.textContent='Noch keine Sicherungen vorhanden.';list.append(p)}
+ for(const entry of [...entries].reverse()){
+  const box=document.createElement('div');box.className='archive-entry';
+  const title=document.createElement('strong');title.textContent=new Date(entry.at).toLocaleString('de-DE');box.append(title);
+  const ul=document.createElement('ul');
+  for(const t of entry.timers){const li=document.createElement('li');li.textContent=t.name+' · '+format(t.ms);ul.append(li)}box.append(ul);
+  const b=document.createElement('button');b.className='secondary';b.textContent='CSV herunterladen';b.onclick=()=>downloadArchive(entry);box.append(b);
+  const image=document.createElement('button');image.className='secondary';image.textContent='Bild anzeigen';image.onclick=()=>showReceipt(entry);box.append(image);list.append(box);
+ }
+ $('archiveOverlay').hidden=false;$('closeArchive').focus();
+};
+$('closeArchive').onclick=()=>{$('archiveOverlay').hidden=true;$('history').focus()};
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeEditor();$('archiveOverlay').hidden=true;$('receiptOverlay').hidden=true;receiptData=null}});
 document.addEventListener('visibilitychange',tick);
 save();render();setInterval(tick,250);
 </script>
